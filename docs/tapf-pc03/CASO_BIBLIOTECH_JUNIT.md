@@ -107,35 +107,21 @@ V(G) = 4
 
 #### d. Grafo de Flujo
 ```
-         ┌─────────────┐
-         │   INICIO    │
-         └──────┬──────┘
-                │
-                ▼
-         ┌─────────────┐
-         │ stock <= 0? │──Sí──→ RETURN FALSE
-         └──────┬──────┘
-                │ No
-                ▼
-         ┌─────────────┐
-         │!lectorActivo│──Sí──→ RETURN FALSE
-         └──────┬──────┘
-                │ No
-                ▼
-         ┌─────────────┐
-         │prestamos>=3?│──Sí──→ RETURN FALSE
-         └──────┬──────┘
-                │ No
-                ▼
-         ┌─────────────┐
-         │RETURN TRUE  │
-         └─────────────┘
+INICIO
+  |
+[stock <= 0?] ------Sí------+
+  | No                      |
+[!lectorActivo?] ---Sí------+--> RETURN FALSE --+
+  | No                      |                   |
+[prestamos >= 3?] --Sí------+                   |
+  | No                                          |
+RETURN TRUE ---------------------------------> FIN
 ```
 
-**Nodos**: 6 (Inicio, 3 decisiones, 2 returns)  
-**Aristas**: 7  
+**Nodos**: 7 (Inicio, 3 decisiones, 2 returns, Fin)  
+**Aristas**: 9  
 **Componentes conexos**: 1  
-**V(G) = E - N + 2P = 7 - 6 + 2 = 4** ✅
+**V(G) = E - N + 2P = 9 - 7 + 2 = 4** ✅
 
 ---
 
